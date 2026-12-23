@@ -33,6 +33,7 @@ import {
 import {
     createBillSchema,
     yearQuerySchema,
+    monthQuerySchema,
     editBillSchema,
 } from "@/validators/bill.schema";
 import {
@@ -88,6 +89,7 @@ export async function getBillsPaginated(
     query: string,
     page: number,
     pageSize: number,
+    searchTypeIsYear: boolean,
 ) {
     return trackOperation(
         async () => {
@@ -105,9 +107,13 @@ export async function getBillsPaginated(
             };
             const queryNumber = Number(query);
             const isInteger = Number.isInteger(queryNumber);
-            const parsedData = yearQuerySchema.safeParse({
-                year: queryNumber,
-            });
+            const parsedData = searchTypeIsYear
+                ? yearQuerySchema.safeParse({
+                      year: queryNumber,
+                  })
+                : monthQuerySchema.safeParse({
+                      month: queryNumber,
+                  });
             if (!parsedData.success && query) {
                 throw new Error(parsedData.error.issues[0].message);
             }
@@ -115,7 +121,11 @@ export async function getBillsPaginated(
                 where = {
                     userId: user.id,
                     addressId: primaryAddress?.id,
-                    ...(query ? { year: queryNumber } : {}),
+                    ...(query
+                        ? searchTypeIsYear
+                            ? { year: queryNumber }
+                            : { month: queryNumber }
+                        : {}),
                 };
             } else {
                 where = {

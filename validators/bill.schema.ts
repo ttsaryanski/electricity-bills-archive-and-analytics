@@ -35,6 +35,14 @@ export const yearQuerySchema = z.object({
 });
 export type YearQueryInput = z.infer<typeof yearQuerySchema>;
 
+export const monthQuerySchema = z.object({
+    month: z
+        .number()
+        .min(1, "Month must be between 1 and 12")
+        .max(12, "Month must be between 1 and 12"),
+});
+export type MonthQueryInput = z.infer<typeof monthQuerySchema>;
+
 export const editBillSchema = z.object({
     total: z
         .number()

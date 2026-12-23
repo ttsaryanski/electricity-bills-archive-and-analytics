@@ -33,6 +33,7 @@ export async function getAllBillsCountWithQuery(where: {
     userId: string;
     addressId?: string;
     year?: number;
+    month?: number;
 }) {
     return prisma.bill.count({
         where,
@@ -44,13 +45,14 @@ export async function getAllBillsWithQuery(
         userId: string;
         addressId?: string;
         year?: number;
+        month?: number;
     },
     page: number,
     pageSize: number,
 ) {
     return prisma.bill.findMany({
         where,
-        orderBy: [{ year: "desc" }, { month: "desc" }],
+        orderBy: [{ year: "desc" }, { month: where.year ? "asc" : "desc" }],
         skip: (page - 1) * pageSize,
         take: pageSize,
     });

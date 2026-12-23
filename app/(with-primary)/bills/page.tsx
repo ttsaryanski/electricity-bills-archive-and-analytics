@@ -12,12 +12,14 @@ import { Bill } from "@/interfaces/Bill";
 const BillsPage = async ({
     searchParams,
 }: {
-    searchParams: { query?: string; page?: string };
+    searchParams: Promise<{ query?: string; page?: string; searchType?: string }>;
 }) => {
     const params = await searchParams;
     let query = (params.query ?? "").trim();
+    const searchType = params.searchType === "month" ? "month" : "year";
+    const searchTypeIsYear = searchType === "year";
     const page = Math.max(1, Number(params.page ?? 1));
-    const pageSize = 9;
+    const pageSize = query ? 12 : 9;
     const primaryAddress = await getPrimaryAddress();
     const primAddress = primaryAddress.address;
 
@@ -25,13 +27,18 @@ const BillsPage = async ({
     let totalCount = 0;
     let message = "";
     try {
-        const res = await getBillsPaginated(query, page, pageSize);
+        const res = await getBillsPaginated(
+            query,
+            page,
+            pageSize,
+            searchTypeIsYear,
+        );
         bills = res.bills.map((bill) => ({
             ...bill,
             total: Number(bill.total),
         }));
         totalCount = res.totalCount;
-        query = "";
+        //query = "";
     } catch (error) {
         message =
             error instanceof Error ? error.message : "Failed to fetch bills";
@@ -67,6 +74,8 @@ const BillsPage = async ({
                     {/* Search */}
                     <div className="form-div bg-white rounded-lg border border-gray-200 p-6">
                         <SearchBillForm
+                            key={searchType}
+                            initialSearchType={searchType}
                             defaultValue={query ? Number(query) : undefined}
                             error={message}
                         />
@@ -150,6 +159,7 @@ const BillsPage = async ({
                                 baseUrl="/bills"
                                 searchParams={{
                                     query,
+                                    searchType,
                                     pageSize: String(pageSize),
                                 }}
                             />
