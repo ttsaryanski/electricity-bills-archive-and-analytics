@@ -51,11 +51,13 @@ pdf_extractor/**/*.csv
 pdf_extractor/**/*.pdf
 
 terraform.tfstate
+terraform.tfstate.*
 terraform.tfstate.backup
 terraform.tfvars
 !terraform.tfvars.example
 /infra/terraform/.terraform
 .terraform.lock.hcl
+terraform-state-backup-2026-12-29.json
 
 
 helper.md

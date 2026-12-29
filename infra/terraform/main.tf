@@ -197,6 +197,6 @@ resource "azurerm_managed_disk" "prometheus_data_disk" {
 resource "azurerm_virtual_machine_data_disk_attachment" "prometheus_data_attach" {
   managed_disk_id    = azurerm_managed_disk.prometheus_data_disk.id
   virtual_machine_id = azurerm_linux_virtual_machine.app-vm.id
-  lun                = 10
-  caching            = "ReadWrite"
+  lun                = 11     # Before manual resize was 10
+  caching            = "None" # Before manual resize was ReadWrite
 }
