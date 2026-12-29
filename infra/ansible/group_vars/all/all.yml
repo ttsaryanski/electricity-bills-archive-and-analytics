@@ -23,7 +23,7 @@ prometheus_retention_time: "15d"
 prometheus_app_target: "127.0.0.1:80"
 prometheus_listen_address: "0.0.0.0:9090"
 prometheus_allowed_ip: "127.0.0.1"
-prometheus_data_device: "/dev/disk/azure/scsi1/lun10"
+prometheus_data_device: "/dev/disk/azure/scsi1/lun11"
 prometheus_storage_path: "/var/lib/prometheus"
 
 # Grafana
