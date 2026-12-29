@@ -19,7 +19,7 @@
 
 - name: Fail if Prometheus data device is missing
   fail:
-    msg: "Prometheus data device {{ prometheus_data_device }} not found. Verify Terraform disk attachment (LUN 10)."
+    msg: "Prometheus data device {{ prometheus_data_device }} not found. Verify Terraform disk attachment (LUN 11)."
   when: not prometheus_data_device_stat.stat.exists
 
 - name: Detect filesystem type on Prometheus data device
