@@ -325,6 +325,20 @@ Terraform provisions:
 - Single Linux VM (Ubuntu 24.04 LTS, SSH key auth)
 - Dedicated managed disk for Prometheus TSDB data (mounted at `/var/lib/prometheus`)
 
+### Prometheus Disk Migration and Cost Optimization
+
+The original Prometheus data disk was larger than needed. To reduce infrastructure costs, it was manually migrated to a smaller disk:
+
+1. A new, smaller disk was attached to the VM and temporarily mounted.
+2. Prometheus data was copied from the original disk to the new disk.
+3. The original disk was temporarily mounted as a backup.
+4. The new disk was mounted at the required location and attached to the VM.
+5. After verifying that the data was preserved, the original disk was detached and removed.
+
+The Terraform configuration and state were updated to reflect the new disk, and a subsequent Terraform plan reports no changes. The Ansible configuration was also updated; deployment completes successfully both when run manually and through the GitHub Actions workflow.
+
+The cost-optimization target is a 30% reduction in infrastructure costs.
+
 NSG inbound rules allow SSH (restricted to a configured IP), HTTP, and HTTPS.
 
 Example bootstrap:
